@@ -1,0 +1,266 @@
+/* ================= TOP BAR ================= */
+.top-bar {
+    height: 56px;
+    background: linear-gradient(90deg, #4b1d6b, #d81b60);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: white;
+    font-size: 20px;
+  }
+  
+  /* ================= PAGE LAYOUT ================= */
+  .page {
+    display: flex;
+    height: calc(100vh - 56px);
+    background: #f6f7fb;
+  }
+  
+  /* ================= ORG AREA ================= */
+  .org-wrapper {
+    flex: 1;
+    padding: 24px;
+    position: relative;
+    overflow: auto;
+  }
+  
+  /* ================= LEVEL ================= */
+  .level-row {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    z-index: 2;
+  }
+  
+  .level-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #7a1c6d;
+    margin-bottom: 12px;
+  }
+  
+  .level-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  
+  /* ================= DROP ZONE ================= */
+  .level-container {
+    min-height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #fafafa;
+  }
+  
+  /* ================= NODE ================= */
+  .org-node {
+    position: relative;
+  }
+  
+  .node-card {
+    background: white;
+    padding: 12px 16px;
+    min-width: 150px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 3;
+    transition: all 0.2s ease;
+  }
+  
+  .node-title {
+    display: block;
+  }
+  
+  /* underline color */
+  .node-underline {
+    height: 4px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 0 0 12px 12px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  
+  /* badge */
+  .node-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #9c27b0;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  
+  /* delete */
+  /* Make node-card relative so we can position delete button */
+.node-card {
+    position: relative;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+  
+  /* Delete button initial state: hidden and slightly shifted */
+  .delete-btn {
+    position: absolute;
+    top: -10px;      /* start slightly above */
+    right: -10px;    /* start slightly outside */
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    
+    opacity: 0;
+    transform: translate(10px, -10px) scale(0.5); /* small and shifted */
+    transition: 
+      opacity 0.3s ease, 
+      transform 0.3s ease;
+    pointer-events: none;
+  }
+  
+  /* Show delete button with slide-in effect on hover */
+  .org-node:hover .delete-btn,
+  .node-card:hover .delete-btn {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    pointer-events: auto;
+  }
+  
+  
+  /* ================= EMPTY ================= */
+  .empty-text {
+    color: #bbb;
+    font-size: 14px;
+  }
+  
+  /* ================= CONNECTION LINES ================= */
+  /* SVG LINES */
+.connections-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* 🔥 ABOVE background, BELOW cards */
+  }
+  
+  .connections-svg line {
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke: #5c6bc0;
+  }
+  
+  /* ================= BOTTOM ACTIONS ================= */
+  .bottom-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  
+  .circle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #7a1c6d;
+    background: white;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .save-btn {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    background: #7a1c6d;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  /* ================= POSITION PANEL ================= */
+  .position-panel {
+    width: 280px;
+    background: white;
+    border-left: 1px solid #e5e7eb;
+    padding: 16px;
+  }
+  
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  
+  .add-btn {
+    background: none;
+    border: 1px solid #7a1c6d;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  /* ================= POSITION LIST ================= */
+  .position-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .position-item {
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    cursor: grab;
+  }
+  
+
+  .connections-svg path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+  }
+
+  /* hovered child */
+.node-card.hover-child {
+    border-color: #6a1b9a; /* purple */
+    box-shadow: 0 4px 12px rgba(106, 27, 154, 0.2);
+  }
+  
+  /* hovered parent */
+  .node-card.hover-parent {
+    border-color: #d81b60; /* pink */
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.2);
+  }
+  
+  /* optional: slightly lighten background for hovered nodes */
+  .node-card.hover-child,
+  .node-card.hover-parent {
+    background: #f9f9f9;
+  }
+  

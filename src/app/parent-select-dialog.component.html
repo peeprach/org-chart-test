@@ -1,0 +1,58 @@
+<div class="dialog-wrapper">
+    <!-- Header -->
+    <div class="dialog-header">
+      <h2>Select Parent for “IT 01”</h2>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+  
+    <p class="subtitle">Please select a parent node from Level 3</p>
+  
+    <!-- Parent List -->
+    <div class="parent-list">
+        <button
+        class="parent-item"
+        *ngFor="let p of data.parents"
+        (click)="select(p.id)"
+        [class.selected]="p.id === selectedParentId"
+      >
+        <span class="icon">👥</span>
+        {{ p.name }}
+      </button>
+      
+    </div>
+  
+    <hr />
+  
+    <!-- Permissions -->
+    <div class="permissions">
+      <h4>Permissions</h4>
+  
+      <label>
+        <input type="checkbox" />
+        Approve Leave
+      </label>
+  
+      <label>
+        <input type="checkbox" checked />
+        View Leave
+      </label>
+  
+      <label>
+        <input type="checkbox" />
+        Approve Expense
+      </label>
+  
+      <label>
+        <input type="checkbox" checked />
+        View Expense
+      </label>
+    </div>
+  
+    <!-- Footer -->
+    <div class="dialog-actions">
+      <button class="btn-outline" (click)="close()">Cancel</button>
+      <button class="btn-primary" (click)="confirm()">Confirm</button>
+
+    </div>
+  </div>
+  
